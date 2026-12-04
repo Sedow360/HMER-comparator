@@ -1,16 +1,25 @@
 # HMER Comparator
 
-A final-year BTech project featuring a Gradio web application for **Handwritten Mathematical Expression Recognition (HMER)** that compares predictions from different HMER models side-by-side on the same handwritten math problem.
+A final-year BTech project featuring a Gradio web application for **Handwritten Mathematical Expression Recognition (HMER)** that compares predictions from different HMER architectures side-by-side on the same handwritten math problem.
 
 ## Features
-* **Multi-Model Comparison:** Run inference across different HMER architectures (including **BTTR**) to generate and compare multiple answers for the same expression.
-* **Interactive Gradio Interface:** Upload or draw handwritten mathematical expressions and inspect decoded outputs instantly.
+* **Multi-Model Comparison:** Run inference across **GRU** and **BTTR** (Bidirectional Trained Transformer) models simultaneously to compare multiple candidate outputs for the same expression.
+* **Interactive Gradio Interface:** Upload or draw handwritten mathematical expressions and inspect decoded LaTeX outputs instantly.
 * **End-to-End Pipeline:** Includes image preprocessing (`preprocess.py`), vocabulary decoding (`vocab.json`), and modular inference (`engine.py`).
+
+## Model Performance & Comparison
+
+Evaluated across **24,607 test samples** using beam search decoding (`width=5` for BTTR):
+
+| Model Architecture | Exact-Match Accuracy | Token Error Rate (TER) | Checkpoint Location |
+| :--- | :---: | :---: | :--- |
+| **BTTR** (Bidirectional Transformer) | **56.26%** (13,844 / 24,607) | **8.25%** | `models/bttr/hmer_bttr_best.pth` |
+| **GRU** (Encoder-Decoder) | **50.48%** | — | `models/bttr/hmer_attention.pth` |
 
 ## Project Structure
 ```text
 hmer-comparator/
-├── models/             # Pre-trained PyTorch (.pth) model checkpoints (e.g., BTTR)
+├── models/             # Pre-trained PyTorch (.pth) checkpoints (BTTR & GRU)
 ├── app.py              # Main Gradio application entry point
 ├── engine.py           # Model loading and inference logic
 ├── layout.py           # Gradio UI layout and components
@@ -23,7 +32,7 @@ hmer-comparator/
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/Sedow360/HMER-comparator.git
+   git clone https://github.com
    cd HMER-comparator
    ```
 
