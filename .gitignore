@@ -1,0 +1,13 @@
+# Virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Gradio cache/flagged files
+.gradio/
+flagged/
+
+# Environment variables
+.env
