@@ -14,7 +14,7 @@ Evaluated across **24,607 test samples** using beam search decoding (`width=5` f
 | Model Architecture | Exact-Match Accuracy | Token Error Rate (TER) | Checkpoint Location |
 | :--- | :---: | :---: | :--- |
 | **BTTR** (Bidirectional Transformer) | **56.26%** (13,844 / 24,607) | **8.25%** | `models/bttr/hmer_bttr_best.pth` |
-| **GRU** (Encoder-Decoder) | **50.48%** | — | `models/bttr/hmer_attention.pth` |
+| **GRU** (Encoder-Decoder) | **32.53%** | **21.50%** | `models/baseline/hmer_attention.pth` |
 
 ## Project Structure
 ```text
@@ -32,7 +32,7 @@ hmer-comparator/
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/Sedow360/HMER-comparator
    cd HMER-comparator
    ```
 
